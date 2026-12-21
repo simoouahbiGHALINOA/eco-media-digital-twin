@@ -41,3 +41,17 @@ model ProtectedUserSession {
   @@index([expiresAt])
   @@map("protected_user_sessions")
 }
+
+model EcosysMediaDigitalTwinTwinSnapshot {
+  id                 String   @id @default(cuid())
+  ecosystemProjectId String
+  twinKey             String
+  entityType          String
+  state               Json
+  observedAt          DateTime
+  version             Int
+  createdAt          DateTime @default(now())
+
+  @@index([ecosystemProjectId, twinKey, observedAt])
+  @@map("eco_media_digital_twin_twinsnapshots")
+}
